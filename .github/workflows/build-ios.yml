@@ -20,7 +20,17 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        # This repo uses Git SHA-256 object format; actions/checkout@v4 initializes
+        # a SHA-1 repo and fails with mismatched algorithms / missing ref.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf ./* ./.[!.]* 2>/dev/null || true
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+            clone --depth 1 --branch "${GITHUB_REF_NAME:-main}" "https://github.com/${GITHUB_REPOSITORY}.git" .
+          git rev-parse --show-object-format
+          git log -n 1 --oneline
 
       - name: Print Xcode & iOS SDK info
         run: |
