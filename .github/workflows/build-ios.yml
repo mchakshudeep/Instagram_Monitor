@@ -1,0 +1,92 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      enable_family_controls:
+        description: "Enable Family Controls entitlement (requires paid Apple Developer account to sign)"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  build-ipa:
+    name: Build InstaPulse.ipa
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print Xcode & iOS SDK info
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Configure entitlements for build mode
+        env:
+          ENABLE_FC: ${{ inputs.enable_family_controls || 'false' }}
+        run: |
+          if [ "$ENABLE_FC" = "true" ]; then
+            echo "Paid-developer mode: enabling full Family Controls entitlements"
+            sed -i '' 's|InstaPulse/InstaPulse.free.entitlements|InstaPulse/InstaPulse.entitlements|g' project.yml
+            sed -i '' 's|ActivityMonitorExtension/ActivityMonitorExtension.free.entitlements|ActivityMonitorExtension/ActivityMonitorExtension.entitlements|g' project.yml
+          else
+            echo "Free sideload mode: using App Group-only entitlements (no Family Controls)"
+          fi
+
+      - name: Generate Xcode project with XcodeGen
+        run: xcodegen generate
+
+      - name: Build InstaPulse (Release, unsigned)
+        env:
+          ENABLE_FC: ${{ inputs.enable_family_controls || 'false' }}
+        run: |
+          EXTRA_ARGS=()
+          if [ "$ENABLE_FC" = "true" ]; then
+            EXTRA_ARGS+=("SWIFT_ACTIVE_COMPILATION_CONDITIONS=FAMILY_CONTROLS_ENABLED")
+          fi
+
+          xcodebuild clean build \
+            -project InstaPulse.xcodeproj \
+            -scheme InstaPulse \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ENABLE_BITCODE=NO \
+            "${EXTRA_ARGS[@]}"
+
+      - name: Package InstaPulse.ipa
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/InstaPulse.app"
+          test -d "$APP_PATH"
+          echo "Embedded app extensions:"
+          ls -la "$APP_PATH/PlugIns" || true
+
+          rm -rf Payload InstaPulse.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r -9 InstaPulse.ipa Payload
+          ls -lh InstaPulse.ipa
+
+      - name: Upload InstaPulse.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: InstaPulse-unsigned-ipa
+          path: InstaPulse.ipa
+          if-no-files-found: error
+          retention-days: 30

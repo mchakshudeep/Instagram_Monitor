@@ -1,0 +1,120 @@
+name: InstaPulse
+options:
+  bundleIdPrefix: com.personal
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  defaultConfig: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+targets:
+  InstaPulse:
+    type: application
+    platform: iOS
+    sources:
+      - path: InstaPulse
+        excludes:
+          - "*.entitlements"
+          - Info.plist
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.instapulse
+        PRODUCT_NAME: InstaPulse
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_ENTITLEMENTS: InstaPulse/InstaPulse.free.entitlements
+        INFOPLIST_FILE: InstaPulse/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+    dependencies:
+      - target: ActivityMonitorExtension
+        embed: true
+      - target: BroadcastUploadExtension
+        embed: true
+      - sdk: FamilyControls.framework
+      - sdk: DeviceActivity.framework
+      - sdk: ManagedSettings.framework
+      - sdk: ReplayKit.framework
+      - sdk: Charts.framework
+      - sdk: UserNotifications.framework
+
+  ActivityMonitorExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ActivityMonitorExtension
+        excludes:
+          - "*.entitlements"
+          - Info.plist
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.instapulse.ActivityMonitorExtension
+        PRODUCT_NAME: ActivityMonitorExtension
+        APPLICATION_EXTENSION_API_ONLY: "YES"
+        SKIP_INSTALL: "YES"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_ENTITLEMENTS: ActivityMonitorExtension/ActivityMonitorExtension.free.entitlements
+        INFOPLIST_FILE: ActivityMonitorExtension/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+    dependencies:
+      - sdk: DeviceActivity.framework
+      - sdk: FamilyControls.framework
+      - sdk: ManagedSettings.framework
+      - sdk: UserNotifications.framework
+
+  BroadcastUploadExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BroadcastUploadExtension
+        excludes:
+          - "*.entitlements"
+          - Info.plist
+      - path: Shared
+        excludes:
+          - ScreenTimeIdentifiers.swift
+          - ScreenTimeSelectionStore.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.instapulse.BroadcastUploadExtension
+        PRODUCT_NAME: BroadcastUploadExtension
+        APPLICATION_EXTENSION_API_ONLY: "YES"
+        SKIP_INSTALL: "YES"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_ENTITLEMENTS: BroadcastUploadExtension/BroadcastUploadExtension.entitlements
+        INFOPLIST_FILE: BroadcastUploadExtension/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+    dependencies:
+      - sdk: ReplayKit.framework
+      - sdk: Vision.framework
+      - sdk: CoreImage.framework
+      - sdk: CoreMedia.framework
+      - sdk: CoreVideo.framework
+      - sdk: ImageIO.framework
+
+schemes:
+  InstaPulse:
+    build:
+      targets:
+        InstaPulse: all
+        ActivityMonitorExtension: all
+        BroadcastUploadExtension: all
+    run:
+      config: Debug
+    archive:
+      config: Release

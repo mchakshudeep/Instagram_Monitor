@@ -1,0 +1,659 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		FD76DE3F61ECE794917153AF /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2DDB750EE354315848E099; };
+		09644AE1E38F0EF99B706810 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 433AAECD97B51E7A3B570FB0; };
+		BE329AE986F8545A429C854D /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E9214571FD6E43785D86E0; };
+		23CB5958C105F4BAE5789875 /* ContentCategorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28FBB4E7C1D410866263F0F; };
+		88AA4F3F4B3C322D32FB1CC3 /* ScreenTimeIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E9382230DE2A48B791B1BE; };
+		E97FF70050DF1F63C6894A93 /* ScreenTimeSelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77F5382CD95CD8A3D20B4C96; };
+		111737913A73961C1B989AD7 /* InstaPulseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9760CA365DD248AA9BCA7075; };
+		D0FB6936AC6394FFC2A45282 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31F712254A4D6E165105C96; };
+		862027DDDD68B5163C9D2BAB /* ScreenTimeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2786248DF7AB4925DD1C5EE; };
+		2C23D9FC5CD024ABAF3C02E6 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835DD91485CFE4DA3F8C3DA7; };
+		18A8AB62532C17E00257E989 /* BroadcastPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B825342AE46C8924F340E252; };
+		891C6982B97889940D7DDBDF /* CategoryBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D40E5A061269CA3C368FC21; };
+		D474C03FCED843CFCAC38242 /* StatCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D0BB6DE755DF960AC5167D0; };
+		78CCFD89D07554C2C7451696 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 869241FC2632E2FFBC508F78; };
+		0C05BA90406FC8BAE22605E7 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7192F9D814655D6F1AE567F6; };
+		21556A1F5522553507058075 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCFA4075351C6D994697AF19; };
+		4DCC4792D51EB22F5B057101 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E288E58A9980A34B6D2A7CF9; };
+		80F4FD539A725AAA6042A499 /* LikedLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A61A4D049B41D44658D3658; };
+		FF9550BB20BCE9306C0AAFA4 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4555E604F1B4203FA38E56B0; };
+		B011D544BC70B7256710C55C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B1BAC87F99EFF7E53A411B2; };
+		EF3F8DE524BF95672DEFBDFE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 01D4B79810D2DD39EBC287FD; };
+		BDDF82A9D18CCC2D1587DB55 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2DDB750EE354315848E099; };
+		AFB409C2B3B3136F2E97B5B5 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 433AAECD97B51E7A3B570FB0; };
+		97F67770C4F6F8C84DA8973B /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E9214571FD6E43785D86E0; };
+		B8F417D1650F5B6414A39D76 /* ContentCategorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28FBB4E7C1D410866263F0F; };
+		B67D77FEC5CF906D63321537 /* ScreenTimeIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E9382230DE2A48B791B1BE; };
+		059305E28DA1438680B34B5A /* ScreenTimeSelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77F5382CD95CD8A3D20B4C96; };
+		E7FD4F058C5E6B49BAED58CC /* DeviceActivityMonitorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43554B3CE5B04AE4A60414E4; };
+		012E33C9C78939E890FA953D /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2DDB750EE354315848E099; };
+		37BCB1F8E824F2B5DDD2336D /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 433AAECD97B51E7A3B570FB0; };
+		6B74013F28099FD3C636874F /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E9214571FD6E43785D86E0; };
+		441E47469BDFAC0D8B5A6941 /* ContentCategorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28FBB4E7C1D410866263F0F; };
+		5C6B43D35F10ABECCE0625C3 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBC1234A42BEB152775F1751; };
+		124B0463A97CCA17D8AC1891 /* FrameAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACAA09B3F6A32C5E2A8F529A; };
+		4F8E5AA281902710E45E017E /* HeartColorDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2B66EE89B21C23BA4E4DE; };
+		03EE4A556F8F939B4D9E6F1C /* ReelDeduplicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1711FC0898458DB5CB60200C; };
+		4FE50804D5A29517589C4DCC /* ActivityMonitorExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5870D8D77701E0E1DAD3D627; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2E862715A80146C5F5FFDBB6 /* BroadcastUploadExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E410ABDFA9F3E0D8D9282902; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0E252682469A091880BAA94D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CF040F83C306C75912C65955 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 98009B759E349FC9C69060A8;
+			remoteInfo = ActivityMonitorExtension;
+		};
+		8C51904048095A72933DF858 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CF040F83C306C75912C65955 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 853AC7E929C39FA4EF02C828;
+			remoteInfo = BroadcastUploadExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		FE238A8F914C96C5A4F27045 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4FE50804D5A29517589C4DCC /* ActivityMonitorExtension.appex in Embed Foundation Extensions */,
+				2E862715A80146C5F5FFDBB6 /* BroadcastUploadExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		87F4D6CFB9D1A67772B8864E /* ActivityMonitorExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "ActivityMonitorExtension.entitlements"; sourceTree = "<group>"; };
+		A7665FD0816C729585948413 /* ActivityMonitorExtension.free.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "ActivityMonitorExtension.free.entitlements"; sourceTree = "<group>"; };
+		43554B3CE5B04AE4A60414E4 /* DeviceActivityMonitorExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DeviceActivityMonitorExtension.swift"; sourceTree = "<group>"; };
+		298AA8DA12BA04DB6DAAF5B9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		7384A7E47FFBE468059B3206 /* BroadcastUploadExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "BroadcastUploadExtension.entitlements"; sourceTree = "<group>"; };
+		ACAA09B3F6A32C5E2A8F529A /* FrameAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FrameAnalyzer.swift"; sourceTree = "<group>"; };
+		A1B2B66EE89B21C23BA4E4DE /* HeartColorDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HeartColorDetector.swift"; sourceTree = "<group>"; };
+		9547F43B66C38A63FCC79907 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		1711FC0898458DB5CB60200C /* ReelDeduplicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReelDeduplicator.swift"; sourceTree = "<group>"; };
+		BBC1234A42BEB152775F1751 /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SampleHandler.swift"; sourceTree = "<group>"; };
+		01D4B79810D2DD39EBC287FD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		B825342AE46C8924F340E252 /* BroadcastPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BroadcastPickerView.swift"; sourceTree = "<group>"; };
+		2D40E5A061269CA3C368FC21 /* CategoryBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CategoryBadge.swift"; sourceTree = "<group>"; };
+		0D0BB6DE755DF960AC5167D0 /* StatCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatCardView.swift"; sourceTree = "<group>"; };
+		CFCCD2900D7F813B01160486 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		EF5B4F10E2E9752EECE937F7 /* InstaPulse.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "InstaPulse.entitlements"; sourceTree = "<group>"; };
+		EBBDC272F670D1B52EF6260B /* InstaPulse.free.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "InstaPulse.free.entitlements"; sourceTree = "<group>"; };
+		9760CA365DD248AA9BCA7075 /* InstaPulseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "InstaPulseApp.swift"; sourceTree = "<group>"; };
+		E31F712254A4D6E165105C96 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppState.swift"; sourceTree = "<group>"; };
+		835DD91485CFE4DA3F8C3DA7 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NotificationManager.swift"; sourceTree = "<group>"; };
+		F2786248DF7AB4925DD1C5EE /* ScreenTimeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreenTimeManager.swift"; sourceTree = "<group>"; };
+		869241FC2632E2FFBC508F78 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView.swift"; sourceTree = "<group>"; };
+		E288E58A9980A34B6D2A7CF9 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardView.swift"; sourceTree = "<group>"; };
+		4555E604F1B4203FA38E56B0 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HistoryView.swift"; sourceTree = "<group>"; };
+		1A61A4D049B41D44658D3658 /* LikedLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LikedLogView.swift"; sourceTree = "<group>"; };
+		BCFA4075351C6D994697AF19 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MainTabView.swift"; sourceTree = "<group>"; };
+		7192F9D814655D6F1AE567F6 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OnboardingView.swift"; sourceTree = "<group>"; };
+		9B1BAC87F99EFF7E53A411B2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsView.swift"; sourceTree = "<group>"; };
+		CC2DDB750EE354315848E099 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppConstants.swift"; sourceTree = "<group>"; };
+		B28FBB4E7C1D410866263F0F /* ContentCategorizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentCategorizer.swift"; sourceTree = "<group>"; };
+		433AAECD97B51E7A3B570FB0 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models.swift"; sourceTree = "<group>"; };
+		D6E9382230DE2A48B791B1BE /* ScreenTimeIdentifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreenTimeIdentifiers.swift"; sourceTree = "<group>"; };
+		77F5382CD95CD8A3D20B4C96 /* ScreenTimeSelectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreenTimeSelectionStore.swift"; sourceTree = "<group>"; };
+		C0E9214571FD6E43785D86E0 /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SharedStore.swift"; sourceTree = "<group>"; };
+		A6AE10B1A2099993F256DFA7 /* InstaPulse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "InstaPulse.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5870D8D77701E0E1DAD3D627 /* ActivityMonitorExtension.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = "ActivityMonitorExtension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E410ABDFA9F3E0D8D9282902 /* BroadcastUploadExtension.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = "BroadcastUploadExtension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5A2CFE76F2B05E0E3D9F8053 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7AA5446C92AC29FC0A75BEB1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F3D033EB9B33C4D62641B8FD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		667F6896712BD64D5A5DE6CA /* InstaPulse */ = {
+			isa = PBXGroup;
+			children = (
+				8F5031B505DE92C3A222DDD7 /* InstaPulse */,
+				E49A3BAE7EA75CC192179421 /* ActivityMonitorExtension */,
+				6E8F1E6566BDA39526066007 /* BroadcastUploadExtension */,
+				022CCCBDB3B7827FA4BEBC57 /* Shared */,
+				9B8CB7CD0B719E4F313F5C82 /* Products */,
+			);
+			name = "InstaPulse";
+			sourceTree = "<group>";
+		};
+		022CCCBDB3B7827FA4BEBC57 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				CC2DDB750EE354315848E099 /* AppConstants.swift */,
+				433AAECD97B51E7A3B570FB0 /* Models.swift */,
+				C0E9214571FD6E43785D86E0 /* SharedStore.swift */,
+				B28FBB4E7C1D410866263F0F /* ContentCategorizer.swift */,
+				D6E9382230DE2A48B791B1BE /* ScreenTimeIdentifiers.swift */,
+				77F5382CD95CD8A3D20B4C96 /* ScreenTimeSelectionStore.swift */,
+			);
+			name = "Shared";
+			path = "Shared";
+			sourceTree = "<group>";
+		};
+		8F5031B505DE92C3A222DDD7 /* InstaPulse */ = {
+			isa = PBXGroup;
+			children = (
+				9760CA365DD248AA9BCA7075 /* InstaPulseApp.swift */,
+				A7570908332519E3BF1CDB94 /* Services */,
+				C79239BEE79953BE9CAFE216 /* Components */,
+				F9BE2233C1E9DED6BB42F7D5 /* Views */,
+				01D4B79810D2DD39EBC287FD /* Assets.xcassets */,
+				CFCCD2900D7F813B01160486 /* Info.plist */,
+				EF5B4F10E2E9752EECE937F7 /* InstaPulse.entitlements */,
+				EBBDC272F670D1B52EF6260B /* InstaPulse.free.entitlements */,
+			);
+			name = "InstaPulse";
+			path = "InstaPulse";
+			sourceTree = "<group>";
+		};
+		A7570908332519E3BF1CDB94 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E31F712254A4D6E165105C96 /* AppState.swift */,
+				F2786248DF7AB4925DD1C5EE /* ScreenTimeManager.swift */,
+				835DD91485CFE4DA3F8C3DA7 /* NotificationManager.swift */,
+			);
+			name = "Services";
+			path = "Services";
+			sourceTree = "<group>";
+		};
+		C79239BEE79953BE9CAFE216 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B825342AE46C8924F340E252 /* BroadcastPickerView.swift */,
+				2D40E5A061269CA3C368FC21 /* CategoryBadge.swift */,
+				0D0BB6DE755DF960AC5167D0 /* StatCardView.swift */,
+			);
+			name = "Components";
+			path = "Components";
+			sourceTree = "<group>";
+		};
+		F9BE2233C1E9DED6BB42F7D5 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				869241FC2632E2FFBC508F78 /* ContentView.swift */,
+				7192F9D814655D6F1AE567F6 /* OnboardingView.swift */,
+				BCFA4075351C6D994697AF19 /* MainTabView.swift */,
+				E288E58A9980A34B6D2A7CF9 /* DashboardView.swift */,
+				1A61A4D049B41D44658D3658 /* LikedLogView.swift */,
+				4555E604F1B4203FA38E56B0 /* HistoryView.swift */,
+				9B1BAC87F99EFF7E53A411B2 /* SettingsView.swift */,
+			);
+			name = "Views";
+			path = "Views";
+			sourceTree = "<group>";
+		};
+		E49A3BAE7EA75CC192179421 /* ActivityMonitorExtension */ = {
+			isa = PBXGroup;
+			children = (
+				43554B3CE5B04AE4A60414E4 /* DeviceActivityMonitorExtension.swift */,
+				298AA8DA12BA04DB6DAAF5B9 /* Info.plist */,
+				87F4D6CFB9D1A67772B8864E /* ActivityMonitorExtension.entitlements */,
+				A7665FD0816C729585948413 /* ActivityMonitorExtension.free.entitlements */,
+			);
+			name = "ActivityMonitorExtension";
+			path = "ActivityMonitorExtension";
+			sourceTree = "<group>";
+		};
+		6E8F1E6566BDA39526066007 /* BroadcastUploadExtension */ = {
+			isa = PBXGroup;
+			children = (
+				BBC1234A42BEB152775F1751 /* SampleHandler.swift */,
+				ACAA09B3F6A32C5E2A8F529A /* FrameAnalyzer.swift */,
+				A1B2B66EE89B21C23BA4E4DE /* HeartColorDetector.swift */,
+				1711FC0898458DB5CB60200C /* ReelDeduplicator.swift */,
+				9547F43B66C38A63FCC79907 /* Info.plist */,
+				7384A7E47FFBE468059B3206 /* BroadcastUploadExtension.entitlements */,
+			);
+			name = "BroadcastUploadExtension";
+			path = "BroadcastUploadExtension";
+			sourceTree = "<group>";
+		};
+		9B8CB7CD0B719E4F313F5C82 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A6AE10B1A2099993F256DFA7 /* InstaPulse.app */,
+				5870D8D77701E0E1DAD3D627 /* ActivityMonitorExtension.appex */,
+				E410ABDFA9F3E0D8D9282902 /* BroadcastUploadExtension.appex */,
+			);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		751C71A2DEE7A9721A1FA721 /* InstaPulse */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F989AD1B5E0F2F58418774EA /* Build configuration list for PBXNativeTarget "InstaPulse" */;
+			buildPhases = (
+				278D8B8F99059526D156552E /* Sources */,
+				5A2CFE76F2B05E0E3D9F8053 /* Frameworks */,
+				950A69FF68DBD4383576729A /* Resources */,
+				FE238A8F914C96C5A4F27045 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EBE0EAC2C053485323EE314C /* PBXTargetDependency */,
+				59EF06BC1789CBD6CB84D3A7 /* PBXTargetDependency */,
+			);
+			name = InstaPulse;
+			productName = InstaPulse;
+			productReference = A6AE10B1A2099993F256DFA7 /* InstaPulse.app */;
+			productType = "com.apple.product-type.application";
+		};
+		98009B759E349FC9C69060A8 /* ActivityMonitorExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C997CBE7611B1346943013A /* Build configuration list for PBXNativeTarget "ActivityMonitorExtension" */;
+			buildPhases = (
+				2976DAF23FCD50EF17B7DA91 /* Sources */,
+				7AA5446C92AC29FC0A75BEB1 /* Frameworks */,
+				0628EBA97A92950E74DC79F5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ActivityMonitorExtension;
+			productName = ActivityMonitorExtension;
+			productReference = 5870D8D77701E0E1DAD3D627 /* ActivityMonitorExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		853AC7E929C39FA4EF02C828 /* BroadcastUploadExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 746CC3B17222AC48285D16E0 /* Build configuration list for PBXNativeTarget "BroadcastUploadExtension" */;
+			buildPhases = (
+				79605DF7AACC18A33F69E8E7 /* Sources */,
+				F3D033EB9B33C4D62641B8FD /* Frameworks */,
+				7236E5DCAB0C9748AB88C215 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BroadcastUploadExtension;
+			productName = BroadcastUploadExtension;
+			productReference = E410ABDFA9F3E0D8D9282902 /* BroadcastUploadExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CF040F83C306C75912C65955 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1700;
+				LastUpgradeCheck = 1700;
+				TargetAttributes = {
+					751C71A2DEE7A9721A1FA721 = {
+						CreatedOnToolsVersion = 17.0;
+					};
+					98009B759E349FC9C69060A8 = {
+						CreatedOnToolsVersion = 17.0;
+					};
+					853AC7E929C39FA4EF02C828 = {
+						CreatedOnToolsVersion = 17.0;
+					};
+				};
+			};
+			buildConfigurationList = 5417499EA660D1981B087013 /* Build configuration list for PBXProject "InstaPulse" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 667F6896712BD64D5A5DE6CA;
+			productRefGroup = 9B8CB7CD0B719E4F313F5C82 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				751C71A2DEE7A9721A1FA721 /* InstaPulse */,
+				98009B759E349FC9C69060A8 /* ActivityMonitorExtension */,
+				853AC7E929C39FA4EF02C828 /* BroadcastUploadExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		950A69FF68DBD4383576729A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF3F8DE524BF95672DEFBDFE,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0628EBA97A92950E74DC79F5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7236E5DCAB0C9748AB88C215 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		278D8B8F99059526D156552E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD76DE3F61ECE794917153AF,
+				09644AE1E38F0EF99B706810,
+				BE329AE986F8545A429C854D,
+				23CB5958C105F4BAE5789875,
+				88AA4F3F4B3C322D32FB1CC3,
+				E97FF70050DF1F63C6894A93,
+				111737913A73961C1B989AD7,
+				D0FB6936AC6394FFC2A45282,
+				862027DDDD68B5163C9D2BAB,
+				2C23D9FC5CD024ABAF3C02E6,
+				18A8AB62532C17E00257E989,
+				891C6982B97889940D7DDBDF,
+				D474C03FCED843CFCAC38242,
+				78CCFD89D07554C2C7451696,
+				0C05BA90406FC8BAE22605E7,
+				21556A1F5522553507058075,
+				4DCC4792D51EB22F5B057101,
+				80F4FD539A725AAA6042A499,
+				FF9550BB20BCE9306C0AAFA4,
+				B011D544BC70B7256710C55C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2976DAF23FCD50EF17B7DA91 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BDDF82A9D18CCC2D1587DB55,
+				AFB409C2B3B3136F2E97B5B5,
+				97F67770C4F6F8C84DA8973B,
+				B8F417D1650F5B6414A39D76,
+				B67D77FEC5CF906D63321537,
+				059305E28DA1438680B34B5A,
+				E7FD4F058C5E6B49BAED58CC,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79605DF7AACC18A33F69E8E7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				012E33C9C78939E890FA953D,
+				37BCB1F8E824F2B5DDD2336D,
+				6B74013F28099FD3C636874F,
+				441E47469BDFAC0D8B5A6941,
+				5C6B43D35F10ABECCE0625C3,
+				124B0463A97CCA17D8AC1891,
+				4F8E5AA281902710E45E017E,
+				03EE4A556F8F939B4D9E6F1C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		EBE0EAC2C053485323EE314C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 98009B759E349FC9C69060A8 /* ActivityMonitorExtension */;
+			targetProxy = 0E252682469A091880BAA94D /* PBXContainerItemProxy */;
+		};
+		59EF06BC1789CBD6CB84D3A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 853AC7E929C39FA4EF02C828 /* BroadcastUploadExtension */;
+			targetProxy = 8C51904048095A72933DF858 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		241E71A2E57D22094CCD785C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		1A2E04D3B73F277A567FBE65 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+		DE0B2FDDF93B5FB66D205AD8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = InstaPulse/InstaPulse.free.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = InstaPulse/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.instapulse;
+				PRODUCT_NAME = InstaPulse;
+			};
+			name = Debug;
+		};
+		A1A1EE77D654C10024433611 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = InstaPulse/InstaPulse.free.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = InstaPulse/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.instapulse;
+				PRODUCT_NAME = InstaPulse;
+			};
+			name = Release;
+		};
+		7315855612DC696762ECD2BE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ActivityMonitorExtension/ActivityMonitorExtension.free.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ActivityMonitorExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.instapulse.ActivityMonitorExtension;
+				PRODUCT_NAME = ActivityMonitorExtension;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		1C7F49689C68C70DF3E15DC1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ActivityMonitorExtension/ActivityMonitorExtension.free.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ActivityMonitorExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.instapulse.ActivityMonitorExtension;
+				PRODUCT_NAME = ActivityMonitorExtension;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		B6708127E01D7094A90E7827 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = BroadcastUploadExtension/BroadcastUploadExtension.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BroadcastUploadExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.instapulse.BroadcastUploadExtension;
+				PRODUCT_NAME = BroadcastUploadExtension;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		0EED9340001D846229B648BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = BroadcastUploadExtension/BroadcastUploadExtension.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BroadcastUploadExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.instapulse.BroadcastUploadExtension;
+				PRODUCT_NAME = BroadcastUploadExtension;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5417499EA660D1981B087013 /* Build configuration list for PBXProject "InstaPulse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				241E71A2E57D22094CCD785C /* Debug */,
+				1A2E04D3B73F277A567FBE65 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F989AD1B5E0F2F58418774EA /* Build configuration list for PBXNativeTarget "InstaPulse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE0B2FDDF93B5FB66D205AD8 /* Debug */,
+				A1A1EE77D654C10024433611 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C997CBE7611B1346943013A /* Build configuration list for PBXNativeTarget "ActivityMonitorExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7315855612DC696762ECD2BE /* Debug */,
+				1C7F49689C68C70DF3E15DC1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		746CC3B17222AC48285D16E0 /* Build configuration list for PBXNativeTarget "BroadcastUploadExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B6708127E01D7094A90E7827 /* Debug */,
+				0EED9340001D846229B648BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CF040F83C306C75912C65955 /* Project object */;
+}
