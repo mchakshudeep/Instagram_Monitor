@@ -26,6 +26,7 @@ final class AppState {
     var activitySelection: FamilyActivitySelection = FamilyActivitySelection()
     var broadcastState: BroadcastSessionState = .idle
     var lastBroadcastError: String?
+    var ipcSnapshot: DarwinIPCSnapshot = .empty
 
     // Preferences
     var autoShieldEnabled: Bool = false
@@ -37,6 +38,8 @@ final class AppState {
     var statusBannerMessage: String?
     var lastErrorMessage: String?
 
+    private var ipcObserverToken: Int32?
+
     init(
         store: SharedStore = .shared,
         screenTimeManager: ScreenTimeManager? = nil,
@@ -46,12 +49,27 @@ final class AppState {
         self.screenTimeManager = screenTimeManager ?? ScreenTimeManager(store: store)
         self.notificationManager = notificationManager ?? NotificationManager()
 
+        ipcObserverToken = DarwinIPCBridge.observeUpdates(on: .main) { [weak self] in
+            Task { @MainActor in
+                self?.refreshAll()
+            }
+        }
+
         refreshAll()
+    }
+
+    var syncModeDescription: String {
+        store.isUsingAppGroupContainer ? "App Group (Full)" : "Darwin IPC (Free Sideload)"
     }
 
     // MARK: - Refresh
 
     func refreshAll() {
+        let snapshot = store.isUsingAppGroupContainer
+            ? DarwinIPCBridge.readSnapshot()
+            : store.syncFromDarwinIPC()
+        ipcSnapshot = snapshot
+
         let todayID = AppConstants.dayIdentifier()
         todayStats = store.loadDailyStats(for: todayID)
         weeklyStats = store.loadRecentDailyStats(days: 7)
@@ -61,7 +79,7 @@ final class AppState {
         onboardingCompleted = store.isOnboardingCompleted
         screenTimeAuthorized = screenTimeManager.isAuthorized
         activitySelection = screenTimeManager.loadSelection()
-        broadcastState = store.currentBroadcastState
+        broadcastState = Self.effectiveBroadcastState(store: store, ipc: snapshot)
         lastBroadcastError = store.lastBroadcastError
 
         autoShieldEnabled = store.autoShieldEnabled
@@ -72,6 +90,15 @@ final class AppState {
         Task {
             await refreshNotificationStatus()
         }
+    }
+
+    private static func effectiveBroadcastState(store: SharedStore, ipc: DarwinIPCSnapshot) -> BroadcastSessionState {
+        let ipcFresh = ipc.heartbeatEpoch > 0 &&
+            (Date().timeIntervalSince1970 - ipc.heartbeatEpoch) <= AppConstants.broadcastHeartbeatStaleSeconds
+        if ipcFresh && (ipc.broadcastState == .active || ipc.broadcastState == .starting || ipc.broadcastState == .paused) {
+            return ipc.broadcastState
+        }
+        return store.currentBroadcastState
     }
 
     func refreshNotificationStatus() async {

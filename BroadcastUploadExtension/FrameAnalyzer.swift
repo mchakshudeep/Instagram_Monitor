@@ -7,6 +7,13 @@ import ImageIO
 /// Analyzes downscaled, cropped regions of incoming `CVPixelBuffer` frames using
 /// `VNRecognizeTextRequest` (`.fast`) and `HeartColorDetector`.
 /// Reuses a single `CIContext` to keep memory usage steady inside the broadcast extension.
+/// Rich analysis output including lightweight diagnostics for live tuning.
+struct FrameAnalysisResult: Sendable {
+    let observation: FrameObservation?
+    let hadOCRLines: Bool
+    let heartRedPercent: Int
+}
+
 final class FrameAnalyzer {
     private let ciContext = CIContext(options: [
         .useSoftwareRenderer: false,
@@ -15,11 +22,15 @@ final class FrameAnalyzer {
     private let heartDetector = HeartColorDetector()
 
     /// Visual top-left normalized region where Instagram Reels renders `@handle` and caption.
-    private static let captionTopLeftROI = CGRect(x: 0.02, y: 0.58, width: 0.78, height: 0.34)
+    private static let captionTopLeftROI = CGRect(x: 0.02, y: 0.56, width: 0.78, height: 0.36)
 
-    /// Visual top-left normalized base region for the right-side Like (heart) icon.
-    /// Vertical offset from `CaptureCalibrationSettings` allows per-device fine-tuning.
-    private static let baseHeartTopLeftROI = CGRect(x: 0.83, y: 0.51, width: 0.14, height: 0.09)
+    /// Visual top-left normalized base vertical positions for the right-side Like (heart) icon.
+    /// Checking 3 overlapping compact bands handles Instagram layout shifts across iPhone sizes
+    /// (including iPhone 17's taller screen) without diluting the red-pixel ratio.
+    private static let baseHeartBandYs: [CGFloat] = [0.49, 0.55, 0.61]
+    private static let heartBandX: CGFloat = 0.83
+    private static let heartBandWidth: CGFloat = 0.14
+    private static let heartBandHeight: CGFloat = 0.085
 
     /// Maximum pixel dimension for the cropped OCR image fed to Vision.
     private static let maxOCRCropDimension: CGFloat = 640.0
@@ -35,7 +46,8 @@ final class FrameAnalyzer {
     /// Keywords indicating the user is currently viewing InstaPulse rather than Instagram.
     private static let selfAppKeywords: [String] = [
         "instapulse", "start live tracking", "reels scrolled", "liked content log",
-        "top content categories", "auto-shield", "daily limit"
+        "top content categories", "auto-shield", "daily limit", "using standalone app storage",
+        "free sideload"
     ]
 
     func analyze(
@@ -43,54 +55,70 @@ final class FrameAnalyzer {
         orientation: CGImagePropertyOrientation,
         calibration: CaptureCalibrationSettings,
         timestamp: Date = Date()
-    ) -> FrameObservation? {
+    ) -> FrameAnalysisResult {
         let baseImage = CIImage(cvPixelBuffer: pixelBuffer)
         let oriented = orientation == .up ? baseImage : baseImage.oriented(orientation)
         let extent = oriented.extent
 
         // Instagram Reels is portrait; ignore landscape video / rotate transitions.
         guard extent.height > extent.width, extent.width >= 100 else {
-            return nil
+            return FrameAnalysisResult(observation: nil, hadOCRLines: false, heartRedPercent: 0)
         }
 
-        // 1. Run fast OCR on the bottom-left handle & caption crop.
+        // 1. Sample HSV red-pixel ratio across the 3 compact right-rail bands.
+        var bestRedRatio = 0.0
+        var heartLiked = false
+        for baseY in Self.baseHeartBandYs {
+            let adjustedY = min(
+                max(baseY + calibration.heartBoxVerticalOffset, 0.35),
+                0.80
+            )
+            let heartROI = CGRect(
+                x: Self.heartBandX,
+                y: adjustedY,
+                width: Self.heartBandWidth,
+                height: Self.heartBandHeight
+            )
+            let result = heartDetector.detectLikedHeart(
+                in: oriented,
+                context: ciContext,
+                topLeftNormalizedROI: heartROI,
+                redRatioThreshold: calibration.redRatioThreshold
+            )
+            if result.redRatio > bestRedRatio {
+                bestRedRatio = result.redRatio
+            }
+            if result.isLiked {
+                heartLiked = true
+            }
+        }
+        let redPercent = Int((min(max(bestRedRatio, 0), 1) * 100.0).rounded())
+
+        // 2. Run fast OCR on the bottom-left handle & caption crop.
         guard let ocrLines = recognizeCaptionLines(in: oriented), !ocrLines.isEmpty else {
-            return nil
+            return FrameAnalysisResult(observation: nil, hadOCRLines: false, heartRedPercent: redPercent)
         }
 
         let combinedLower = ocrLines.joined(separator: " ").lowercased()
         if Self.selfAppKeywords.contains(where: { combinedLower.contains($0) }) {
-            return nil
+            return FrameAnalysisResult(observation: nil, hadOCRLines: false, heartRedPercent: redPercent)
         }
 
         let parsed = Self.parseHandleAndCaption(from: ocrLines)
         guard !parsed.handle.isEmpty || parsed.caption.count >= 8 else {
-            return nil
+            return FrameAnalysisResult(observation: nil, hadOCRLines: true, heartRedPercent: redPercent)
         }
 
-        // 2. Sample HSV red-pixel ratio in the Like (heart) icon region.
-        let adjustedY = min(
-            max(Self.baseHeartTopLeftROI.minY + calibration.heartBoxVerticalOffset, 0.35),
-            0.78
-        )
-        let heartROI = CGRect(
-            x: Self.baseHeartTopLeftROI.minX,
-            y: adjustedY,
-            width: Self.baseHeartTopLeftROI.width,
-            height: Self.baseHeartTopLeftROI.height
-        )
-        let heartResult = heartDetector.detectLikedHeart(
-            in: oriented,
-            context: ciContext,
-            topLeftNormalizedROI: heartROI,
-            redRatioThreshold: calibration.redRatioThreshold
-        )
-
-        return FrameObservation(
+        let observation = FrameObservation(
             timestamp: timestamp,
             creatorHandle: parsed.handle,
             captionSnippet: parsed.caption,
-            isLiked: heartResult.isLiked
+            isLiked: heartLiked
+        )
+        return FrameAnalysisResult(
+            observation: observation,
+            hadOCRLines: true,
+            heartRedPercent: redPercent
         )
     }
 

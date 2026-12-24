@@ -18,7 +18,15 @@ public final class SharedStore: @unchecked Sendable {
 
     public let defaults: UserDefaults?
 
-    public init(appGroupID: String = AppConstants.appGroupID, fileManager: FileManager = .default) {
+    public static func resolvedAppGroupID() -> String {
+        if let groups = Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String],
+           let first = groups.first, !first.isEmpty {
+            return first
+        }
+        return AppConstants.appGroupID
+    }
+
+    public init(appGroupID: String = SharedStore.resolvedAppGroupID(), fileManager: FileManager = .default) {
         self.appGroupID = appGroupID
         self.fileManager = fileManager
         self.defaults = UserDefaults(suiteName: appGroupID)
@@ -312,6 +320,8 @@ public final class SharedStore: @unchecked Sendable {
         if defaults?.string(forKey: AppConstants.DefaultsKey.oneHourAlertSentDate) == dayID {
             defaults?.removeObject(forKey: AppConstants.DefaultsKey.oneHourAlertSentDate)
         }
+        clearDarwinIPCSyncBaseline()
+        DarwinIPCBridge.resetCounters()
     }
 
     public func resetAllData() {
@@ -328,6 +338,102 @@ public final class SharedStore: @unchecked Sendable {
         defaults?.removeObject(forKey: AppConstants.DefaultsKey.lastBroadcastState)
         defaults?.removeObject(forKey: AppConstants.DefaultsKey.lastBroadcastHeartbeat)
         defaults?.removeObject(forKey: AppConstants.DefaultsKey.lastBroadcastError)
+        clearDarwinIPCSyncBaseline()
+        DarwinIPCBridge.resetCounters()
+    }
+
+    // MARK: - Darwin IPC Fallback Sync (Free Apple IDs without App Groups)
+
+    private enum IPCBaselineKey {
+        static let dayKey = "instapulse.ipcBaseline.dayKey"
+        static let reels = "instapulse.ipcBaseline.reels"
+        static let likes = "instapulse.ipcBaseline.likes"
+        static let seconds = "instapulse.ipcBaseline.seconds"
+        static let categories = "instapulse.ipcBaseline.categories"
+    }
+
+    private func clearDarwinIPCSyncBaseline() {
+        let local = UserDefaults.standard
+        local.removeObject(forKey: IPCBaselineKey.dayKey)
+        local.removeObject(forKey: IPCBaselineKey.reels)
+        local.removeObject(forKey: IPCBaselineKey.likes)
+        local.removeObject(forKey: IPCBaselineKey.seconds)
+        local.removeObject(forKey: IPCBaselineKey.categories)
+    }
+
+    /// Merges counter deltas published by `BroadcastUploadExtension` via `DarwinIPCBridge`
+    /// into the main app's local JSON store when App Groups are unavailable.
+    @discardableResult
+    public func syncFromDarwinIPC() -> DarwinIPCSnapshot {
+        let snapshot = DarwinIPCBridge.readSnapshot()
+        let todayKey = DarwinIPCBridge.numericDayKey()
+        guard snapshot.dayKey == todayKey else {
+            return snapshot
+        }
+
+        let local = UserDefaults.standard
+        let storedDayKey = UInt32(max(0, local.integer(forKey: IPCBaselineKey.dayKey)))
+        let isSameDay = storedDayKey == todayKey
+
+        let prevReels = isSameDay ? local.integer(forKey: IPCBaselineKey.reels) : 0
+        let prevLikes = isSameDay ? local.integer(forKey: IPCBaselineKey.likes) : 0
+        let prevSeconds = isSameDay ? local.integer(forKey: IPCBaselineKey.seconds) : 0
+        let prevCats: [String: Int] = {
+            guard isSameDay,
+                  let data = local.data(forKey: IPCBaselineKey.categories),
+                  let decoded = try? JSONDecoder().decode([String: Int].self, from: data) else {
+                return [:]
+            }
+            return decoded
+        }()
+
+        // If the device rebooted or counters were reset, treat current snapshot as a fresh baseline.
+        let reelsDelta = snapshot.reelsScrolled >= prevReels ? (snapshot.reelsScrolled - prevReels) : snapshot.reelsScrolled
+        let likesDelta = snapshot.likedCount >= prevLikes ? (snapshot.likedCount - prevLikes) : snapshot.likedCount
+        let secondsDelta = snapshot.activeSeconds >= prevSeconds ? (snapshot.activeSeconds - prevSeconds) : snapshot.activeSeconds
+
+        var catDeltas: [String: Int] = [:]
+        for (category, count) in snapshot.categoryCounts {
+            let previous = prevCats[category] ?? 0
+            let delta = count >= previous ? (count - previous) : count
+            if delta > 0 {
+                catDeltas[category] = delta
+            }
+        }
+
+        let hasDelta = reelsDelta > 0 || likesDelta > 0 || secondsDelta > 0 || !catDeltas.isEmpty
+        if hasDelta {
+            let todayID = AppConstants.dayIdentifier()
+            let totalSyncedSeconds = snapshot.activeSeconds
+            mutateDailyStats(for: todayID) { stats in
+                stats.reelsScrolled += reelsDelta
+                stats.likedCount += likesDelta
+                let trackedMinutes = totalSyncedSeconds / 60
+                if secondsDelta > 0 {
+                    // Add newly elapsed session minutes accurately while preserving higher Screen Time totals.
+                    let prevMinutes = prevSeconds / 60
+                    let currentMinutes = snapshot.activeSeconds / 60
+                    if currentMinutes > prevMinutes {
+                        stats.totalMinutes += (currentMinutes - prevMinutes)
+                    } else if stats.totalMinutes == 0 && trackedMinutes > 0 {
+                        stats.totalMinutes = trackedMinutes
+                    }
+                }
+                for (category, delta) in catDeltas {
+                    stats.categoryCounts[category, default: 0] += delta
+                }
+            }
+        }
+
+        local.set(Int(todayKey), forKey: IPCBaselineKey.dayKey)
+        local.set(snapshot.reelsScrolled, forKey: IPCBaselineKey.reels)
+        local.set(snapshot.likedCount, forKey: IPCBaselineKey.likes)
+        local.set(snapshot.activeSeconds, forKey: IPCBaselineKey.seconds)
+        if let catData = try? JSONEncoder().encode(snapshot.categoryCounts) {
+            local.set(catData, forKey: IPCBaselineKey.categories)
+        }
+
+        return snapshot
     }
 
     public func exportSnapshotJSON() -> Data? {

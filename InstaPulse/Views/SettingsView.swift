@@ -222,12 +222,38 @@ struct SettingsView: View {
     }
 
     private var aboutSection: some View {
-        Section("About") {
-            LabeledContent("App Group", value: AppConstants.appGroupID)
-                .font(.caption)
-            LabeledContent("Container Status", value: appState.store.isUsingAppGroupContainer ? "Shared" : "Fallback")
-            LabeledContent("Sample Interval", value: "\(AppConstants.frameSamplingIntervalSeconds)s")
+        Group {
+            Section("Live Capture Diagnostics") {
+                LabeledContent("Sync Mode", value: appState.syncModeDescription)
+                LabeledContent("Frames Sampled", value: "\(appState.ipcSnapshot.framesSampled)")
+                LabeledContent("OCR Hits", value: "\(appState.ipcSnapshot.ocrHits)")
+                LabeledContent("Last Heart Red %", value: "\(appState.ipcSnapshot.lastHeartRedPercent)%")
+                LabeledContent("Tracked Session Today", value: formatSeconds(appState.ipcSnapshot.activeSeconds))
+                LabeledContent("Last Update") {
+                    if appState.ipcSnapshot.heartbeatEpoch > 0 {
+                        Text(Date(timeIntervalSince1970: appState.ipcSnapshot.heartbeatEpoch), style: .time)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("Never")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+
+            Section("About") {
+                LabeledContent("App Group", value: SharedStore.resolvedAppGroupID())
+                    .font(.caption)
+                LabeledContent("Container Status", value: appState.store.isUsingAppGroupContainer ? "Shared" : "Fallback (IPC)")
+                LabeledContent("Sample Interval", value: "\(AppConstants.frameSamplingIntervalSeconds)s")
+            }
         }
+    }
+
+    private func formatSeconds(_ totalSeconds: Int) -> String {
+        let clamped = max(0, totalSeconds)
+        let mins = clamped / 60
+        let secs = clamped % 60
+        return String(format: "%dm %02ds", mins, secs)
     }
 
     private func writeExportTempFile() -> URL? {

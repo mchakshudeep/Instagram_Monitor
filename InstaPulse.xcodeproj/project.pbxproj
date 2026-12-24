@@ -11,6 +11,7 @@
 		09644AE1E38F0EF99B706810 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 433AAECD97B51E7A3B570FB0; };
 		BE329AE986F8545A429C854D /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E9214571FD6E43785D86E0; };
 		23CB5958C105F4BAE5789875 /* ContentCategorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28FBB4E7C1D410866263F0F; };
+		47D893E09B32BB1D655A3A47 /* DarwinIPCBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ED3C5D4B097009B5D28620E; };
 		88AA4F3F4B3C322D32FB1CC3 /* ScreenTimeIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E9382230DE2A48B791B1BE; };
 		E97FF70050DF1F63C6894A93 /* ScreenTimeSelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77F5382CD95CD8A3D20B4C96; };
 		111737913A73961C1B989AD7 /* InstaPulseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9760CA365DD248AA9BCA7075; };
@@ -32,6 +33,7 @@
 		AFB409C2B3B3136F2E97B5B5 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 433AAECD97B51E7A3B570FB0; };
 		97F67770C4F6F8C84DA8973B /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E9214571FD6E43785D86E0; };
 		B8F417D1650F5B6414A39D76 /* ContentCategorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28FBB4E7C1D410866263F0F; };
+		5443AE6F2BCB25775221DFB8 /* DarwinIPCBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ED3C5D4B097009B5D28620E; };
 		B67D77FEC5CF906D63321537 /* ScreenTimeIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E9382230DE2A48B791B1BE; };
 		059305E28DA1438680B34B5A /* ScreenTimeSelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77F5382CD95CD8A3D20B4C96; };
 		E7FD4F058C5E6B49BAED58CC /* DeviceActivityMonitorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43554B3CE5B04AE4A60414E4; };
@@ -39,6 +41,7 @@
 		37BCB1F8E824F2B5DDD2336D /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 433AAECD97B51E7A3B570FB0; };
 		6B74013F28099FD3C636874F /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E9214571FD6E43785D86E0; };
 		441E47469BDFAC0D8B5A6941 /* ContentCategorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28FBB4E7C1D410866263F0F; };
+		07A9C7DDA8D3B11A1BFD05AD /* DarwinIPCBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ED3C5D4B097009B5D28620E; };
 		5C6B43D35F10ABECCE0625C3 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBC1234A42BEB152775F1751; };
 		124B0463A97CCA17D8AC1891 /* FrameAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACAA09B3F6A32C5E2A8F529A; };
 		4F8E5AA281902710E45E017E /* HeartColorDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2B66EE89B21C23BA4E4DE; };
@@ -110,6 +113,7 @@
 		9B1BAC87F99EFF7E53A411B2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsView.swift"; sourceTree = "<group>"; };
 		CC2DDB750EE354315848E099 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppConstants.swift"; sourceTree = "<group>"; };
 		B28FBB4E7C1D410866263F0F /* ContentCategorizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentCategorizer.swift"; sourceTree = "<group>"; };
+		0ED3C5D4B097009B5D28620E /* DarwinIPCBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DarwinIPCBridge.swift"; sourceTree = "<group>"; };
 		433AAECD97B51E7A3B570FB0 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models.swift"; sourceTree = "<group>"; };
 		D6E9382230DE2A48B791B1BE /* ScreenTimeIdentifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreenTimeIdentifiers.swift"; sourceTree = "<group>"; };
 		77F5382CD95CD8A3D20B4C96 /* ScreenTimeSelectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreenTimeSelectionStore.swift"; sourceTree = "<group>"; };
@@ -163,6 +167,7 @@
 				433AAECD97B51E7A3B570FB0 /* Models.swift */,
 				C0E9214571FD6E43785D86E0 /* SharedStore.swift */,
 				B28FBB4E7C1D410866263F0F /* ContentCategorizer.swift */,
+				0ED3C5D4B097009B5D28620E /* DarwinIPCBridge.swift */,
 				D6E9382230DE2A48B791B1BE /* ScreenTimeIdentifiers.swift */,
 				77F5382CD95CD8A3D20B4C96 /* ScreenTimeSelectionStore.swift */,
 			);
@@ -391,6 +396,7 @@
 				09644AE1E38F0EF99B706810,
 				BE329AE986F8545A429C854D,
 				23CB5958C105F4BAE5789875,
+				47D893E09B32BB1D655A3A47,
 				88AA4F3F4B3C322D32FB1CC3,
 				E97FF70050DF1F63C6894A93,
 				111737913A73961C1B989AD7,
@@ -418,6 +424,7 @@
 				AFB409C2B3B3136F2E97B5B5,
 				97F67770C4F6F8C84DA8973B,
 				B8F417D1650F5B6414A39D76,
+				5443AE6F2BCB25775221DFB8,
 				B67D77FEC5CF906D63321537,
 				059305E28DA1438680B34B5A,
 				E7FD4F058C5E6B49BAED58CC,
@@ -432,6 +439,7 @@
 				37BCB1F8E824F2B5DDD2336D,
 				6B74013F28099FD3C636874F,
 				441E47469BDFAC0D8B5A6941,
+				07A9C7DDA8D3B11A1BFD05AD,
 				5C6B43D35F10ABECCE0625C3,
 				124B0463A97CCA17D8AC1891,
 				4F8E5AA281902710E45E017E,

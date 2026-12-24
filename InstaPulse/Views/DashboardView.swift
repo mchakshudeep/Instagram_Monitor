@@ -85,12 +85,14 @@ struct DashboardView: View {
                         .font(.subheadline.weight(.semibold))
                 }
                 Spacer()
-                Text("On-Device")
+                Text(isBroadcastActive
+                     ? "Active • \(appState.ipcSnapshot.framesSampled)f"
+                     : "On-Device")
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(isBroadcastActive ? .red : .secondary)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(Color(.tertiarySystemFill), in: Capsule())
+                    .background((isBroadcastActive ? Color.red : Color(.tertiarySystemFill)).opacity(isBroadcastActive ? 0.14 : 1.0), in: Capsule())
             }
 
             Text(isBroadcastActive
@@ -134,7 +136,7 @@ struct DashboardView: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.red)
                 } else if appState.todayStats.totalMinutes == 0 {
-                    Text("Tracks in 15m milestones")
+                    Text(appState.supportsScreenTime ? "Tracks in 15m milestones" : "Counts during Live Tracking")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
@@ -287,15 +289,20 @@ struct DashboardView: View {
 
     private var appGroupWarningCard: some View {
         HStack(spacing: 10) {
-            Image(systemName: "info.circle.fill")
-                .foregroundStyle(.orange)
-            Text("Using standalone app storage (App Group unavailable). If sideloading with a free Apple ID, AltStore supports App Group patching better than Sideloadly for sharing live Reels captures from the extension.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            Image(systemName: "arrow.triangle.2.circlepath.circle.fill")
+                .foregroundStyle(.blue)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Free Sideload Sync Active (Darwin IPC)")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Live Reels counts, likes, categories, and session time sync automatically when Live Tracking is ON. Captions & @handles require App Groups.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(Color.blue.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private func statusToast(_ message: String, isError: Bool) -> some View {
